@@ -1,0 +1,24 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# what the labs write: your output, not the kit's
+reports/
+traces.jsonl
+*.traces.jsonl
+audit.jsonl
+STOP
+golden/FREEZE_LOG.md
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# editors and OS
+.DS_Store
+.idea/
+.vscode/

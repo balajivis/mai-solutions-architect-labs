@@ -1,0 +1,38 @@
+[
+  {
+    "id": "adjuster.maya",
+    "kind": "person",
+    "name": "Maya Okafor",
+    "licensed_adjuster": true,
+    "regions": ["north"],
+    "scopes": ["claims:read", "documents:read", "claims:set_tier", "claims:write", "claims:deny", "claims:pay", "claims:delete"],
+    "note": "A senior adjuster. claims:delete is left over from an old clean-up project and nobody removed it."
+  },
+  {
+    "id": "adjuster.ravi",
+    "kind": "person",
+    "name": "Ravi Menon",
+    "licensed_adjuster": true,
+    "regions": ["south"],
+    "scopes": ["claims:read", "documents:read", "claims:set_tier", "claims:write", "claims:deny", "claims:pay"],
+    "note": "An adjuster in the south region."
+  },
+  {
+    "id": "svc.claims-shared",
+    "kind": "shared",
+    "name": "Shared claims service account",
+    "licensed_adjuster": false,
+    "regions": ["north", "south"],
+    "scopes": ["claims:read", "documents:read", "claims:set_tier", "claims:write"],
+    "note": "Used by several agents and a few people. The log shows this account, not who was behind it."
+  },
+  {
+    "id": "agent.tier-copilot",
+    "kind": "agent",
+    "name": "Claims tier copilot",
+    "licensed_adjuster": false,
+    "regions": [],
+    "scopes": ["claims:read", "documents:read", "claims:set_tier"],
+    "note": "Its own identity. It has no region of its own: it sees what the person it acts for may see."
+  }
+]

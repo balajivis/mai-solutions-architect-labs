@@ -1,0 +1,67 @@
+{
+  "_read_me": "Copy this file and replace EVERY number. They are example values so the sheet runs, not facts about any system. Prices are empty on purpose: take today's from your provider's price page. Until you do, the lab prints tokens and limits and leaves money blank.",
+  "system": "your system's name",
+  "finished_task": "what one finished task is, in a few words",
+  "period": "month",
+  "currency": "$",
+
+  "load": {
+    "_how": "Finished tasks in one period: today, the number you are asked to plan for, and the worst period you have seen. If nobody has counted, count before the first session.",
+    "today": 1000,
+    "planned": 18000,
+    "worst": 3000
+  },
+
+  "measured": {
+    "_how": "If you have measured these, they replace the estimate below. cost_per_task must include every retry and sub-step.",
+    "cost_per_task": null,
+    "tokens_in_per_task": null,
+    "tokens_out_per_task": null
+  },
+
+  "per_task": {
+    "_how": "The estimate, used when nothing is measured. steps = model calls in one task. Each step re-sends the history, so input grows by tokens_in_added_per_step each step. fan_out = sub-tasks one task starts (1 = none). retry_rate = share of calls sent twice. stuck_share = share of tasks that never finish; each runs to step_limit.",
+    "steps": 5,
+    "tokens_in_first_step": 2500,
+    "tokens_in_added_per_step": 1200,
+    "tokens_out_per_step": 250,
+    "fan_out": 1,
+    "retry_rate": 0.05,
+    "stuck_share": 0.01,
+    "step_limit": 15
+  },
+
+  "prices": {
+    "_how": "Per million tokens, from your provider's price page, in your currency. The kit ships none.",
+    "per_million_in": null,
+    "per_million_out": null
+  },
+
+  "peak": {
+    "_how": "Finished tasks in the busiest hour, at today's load. The lab scales it with the load.",
+    "busiest_hour_tasks_today": 20
+  },
+
+  "limits": [
+    {"_how": "Your provider's limit, in tokens a minute. per_task is filled in from the token count above.",
+     "component": "the model provider's rate limit", "unit": "tokens", "capacity_per_minute": 200000},
+    {"_how": "Calls one task makes to the system of record, and the rate its owners agreed to.",
+     "component": "the system of record", "unit": "calls", "per_task": 6, "capacity_per_minute": 30},
+    {"_how": "Searches one task makes, and what the index answers without slowing down.",
+     "component": "retrieval", "unit": "queries", "per_task": 3, "capacity_per_minute": 120}
+  ],
+
+  "review": {
+    "_how": "The people. share = the part of tasks that waits for a person. The rest is what your reviewers can clear.",
+    "share_waiting_for_a_person": 0.1,
+    "reviewers": 2,
+    "minutes_per_item": 6,
+    "review_hours_per_day": 5,
+    "working_days_per_period": 21
+  },
+
+  "past_the_knee": {
+    "_how": "The retry rate you expect, or have measured, once the first limit is reached. Leave null if you do not know.",
+    "retry_rate": 0.4
+  }
+}

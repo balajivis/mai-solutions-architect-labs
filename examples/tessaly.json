@@ -1,0 +1,15 @@
+{
+  "_read_me": "The lessons' case: Tessaly Mutual, a fictional insurer. Every number here is from the Level 6b lesson 'Architecture for Scale, Cost and Reliability'. The lesson gives the case no rate limits, peak hour or review capacity, so those sections are empty and lines 3 and 4 stay open. That is the honest state of the case.",
+  "system": "Tessaly Mutual claims copilot",
+  "finished_task": "one claim sorted into a tier",
+  "period": "month",
+  "currency": "$",
+  "load": {
+    "today": 2100,
+    "planned": 17500,
+    "worst": 29000
+  },
+  "measured": {
+    "cost_per_task": 0.42
+  }
+}
